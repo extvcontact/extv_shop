@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EX TV - Tu IPTV Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080a0f;
+    --surface: #0e1118;
+    --surface2: #151820;
+    --border: rgba(255,255,255,0.07);
+    --accent: #e8ff00;
+    --accent2: #00e5ff;
+    --text: #f0f2f5;
+    --muted: #7a8299;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(8,10,15,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 4px; color: var(--accent); }
+  .logo span { color: var(--text); }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--accent) !important; color: #080a0f !important;
+    padding: 0.5rem 1.4rem; border-radius: 4px;
+    font-weight: 600; font-size: 0.85rem;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 900px; height: 600px;
+    background: radial-gradient(ellipse, rgba(232,255,0,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,255,0,0.08); border: 1px solid rgba(232,255,0,0.2);
+    color: var(--accent); font-size: 0.78rem; font-weight: 600; letter-spacing: 2px;
+    padding: 0.4rem 1.2rem; border-radius: 100px; text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.6rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+  }
+  h1 em { color: var(--accent); font-style: normal; }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted); max-width: 520px;
+    line-height: 1.7; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn-primary {
+    background: var(--accent); color: #080a0f;
+    padding: 0.9rem 2.4rem; border-radius: 4px;
+    font-weight: 700; font-size: 0.95rem; text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s; display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-ghost {
+    border: 1px solid var(--border); color: var(--text);
+    padding: 0.9rem 2.4rem; border-radius: 4px;
+    font-weight: 500; font-size: 0.95rem; text-decoration: none;
+    transition: border-color 0.2s, transform 0.15s; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
+
+  /* STATS */
+  .stats {
+    display: flex; justify-content: center; flex-wrap: wrap;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .stat { flex: 1; min-width: 160px; padding: 2rem 2.5rem; text-align: center; border-right: 1px solid var(--border); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--accent); letter-spacing: 2px; }
+  .stat-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 0.2rem; }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; max-width: 1200px; margin: 0 auto; }
+  .section-tag { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1; margin-bottom: 1rem; }
+  .section-sub { color: var(--muted); font-size: 1rem; max-width: 480px; line-height: 1.7; margin-bottom: 3rem; }
+
+  /* FEATURES */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5px; background: var(--border); border: 1px solid var(--border);
+  }
+  .feature-card { background: var(--surface); padding: 2.5rem; transition: background 0.2s; }
+  .feature-card:hover { background: var(--surface2); }
+  .feature-icon {
+    width: 48px; height: 48px; border-radius: 8px;
+    background: rgba(232,255,0,0.08); border: 1px solid rgba(232,255,0,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.5rem;
+  }
+  .feature-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .feature-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+  /* PLANES */
+  #planes { background: var(--surface); padding: 6rem 4rem; }
+  .plans-inner { max-width: 1200px; margin: 0 auto; }
+  .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+
+  .plan-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 2.5rem; position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .plan-card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-3px); }
+  .plan-card.featured { border-color: var(--accent); background: linear-gradient(135deg, rgba(232,255,0,0.04) 0%, var(--bg) 100%); }
+  .plan-badge {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #080a0f;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+    padding: 0.25rem 1rem; border-radius: 100px; text-transform: uppercase; white-space: nowrap;
+  }
+  .plan-duration { font-size: 0.75rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .plan-price { font-family: 'Bebas Neue', sans-serif; font-size: 4.5rem; line-height: 1; letter-spacing: 2px; }
+  .plan-price sup { font-size: 1.5rem; vertical-align: super; }
+  .plan-price-note { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; margin-bottom: 2rem; }
+  .plan-divider { height: 1px; background: var(--border); margin-bottom: 2rem; }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+  .plan-features li { font-size: 0.875rem; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .plan-features li::before { content: '✓'; color: var(--accent); font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+  .plan-features li strong { color: var(--text); }
+  .btn-plan {
+    display: block; width: 100%; text-align: center;
+    padding: 0.9rem; border-radius: 4px; font-weight: 600; font-size: 0.9rem;
+    text-decoration: none; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-plan-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-plan-outline:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+  .btn-plan-solid { background: var(--accent); color: #080a0f; border: none; }
+  .btn-plan-solid:hover { opacity: 0.88; }
+  .plan-price-old { font-size: 1rem; color: var(--muted); text-decoration: line-through; margin-bottom: 0.2rem; display: flex; align-items: center; gap: 8px; }
+  .plan-offer-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; background: rgba(255,60,60,0.15); color: #ff6b6b; padding: 0.15rem 0.5rem; border-radius: 4px; }
+
+  /* HOW IT WORKS */
+  .steps { display: flex; flex-direction: column; }
+  .step { display: flex; gap: 2.5rem; align-items: flex-start; padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+  .step:last-child { border-bottom: none; }
+  .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; color: rgba(232,255,0,0.15); letter-spacing: 2px; min-width: 60px; line-height: 1; }
+  .step-content h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .step-content p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+  /* FAQ */
+  .faq { display: flex; flex-direction: column; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q {
+    padding: 1.5rem 0; font-weight: 500; font-size: 0.95rem;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    user-select: none; list-style: none;
+  }
+  .faq-q::after { content: '+'; font-size: 1.4rem; color: var(--muted); transition: transform 0.2s; }
+  .faq-item.open .faq-q::after { transform: rotate(45deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+  .faq-item.open .faq-a { max-height: 200px; }
+  .faq-a p { padding-bottom: 1.5rem; color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  footer p { font-size: 0.8rem; color: var(--muted); }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--muted); letter-spacing: 3px; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #planes { padding: 4rem 1.5rem; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+    .stat { padding: 1.5rem; }
+    .step { flex-direction: column; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">EX<span>TV</span></div>
+  <div class="nav-links">
+    <a href="#caracteristicas">Características</a>
+    <a href="#planes">Planes</a>
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#planes" class="nav-cta">Contratar</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Disponible ahora · Activación inmediata</div>
+  <h1>TELEVISIÓN<br><em>SIN LÍMITES</em><br>EN TU PANTALLA</h1>
+  <p class="hero-sub">Más de 10.000 canales en HD y 4K, series, películas y deporte en directo. Sin antenas, sin contratos largos.</p>
+  <div class="hero-btns">
+    <a href="#planes" class="btn-primary">Ver planes y precios</a>
+    <a href="#como-funciona" class="btn-ghost">¿Cómo funciona?</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">+10K</div><div class="stat-label">Canales en vivo</div></div>
+  <div class="stat"><div class="stat-num">4K</div><div class="stat-label">Calidad máxima</div></div>
+  <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Soporte activo</div></div>
+</div>
+
+<!-- CARACTERÍSTICAS -->
+<section id="caracteristicas">
+  <div class="section-tag">¿Por qué EX TV?</div>
+  <div class="section-title">TODO LO QUE NECESITAS EN UNA SOLA SUSCRIPCIÓN</div>
+  <p class="section-sub">Olvídate de pagar múltiples plataformas. EX TV incluye todo.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📺</div>
+      <h3>+10.000 canales en directo</h3>
+      <p>Nacionales, internacionales, deportes, noticias, infantiles y mucho más en alta definición.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎬</div>
+      <h3>Series y películas</h3>
+      <p>Catálogo completo de VOD con los últimos estrenos y clásicos del cine disponibles al momento.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚽</div>
+      <h3>Deporte en vivo</h3>
+      <p>LaLiga, Champions League, NBA, Fórmula 1 y todos los grandes eventos deportivos sin cortes.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <h3>Todos tus dispositivos</h3>
+      <p>Compatible con Smart TV, móvil, tablet, ordenador y cualquier dispositivo Android o iOS.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>Activación en minutos</h3>
+      <p>Tras el pago recibirás tus credenciales de acceso de forma inmediata para empezar ya.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <h3>Servidor estable</h3>
+      <p>Infraestructura optimizada para garantizar la mejor calidad de imagen sin interrupciones.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<div id="planes">
+  <div class="plans-inner">
+    <div class="section-tag">Precios claros</div>
+    <div class="section-title">ELIGE TU PLAN</div>
+    <p class="section-sub">Sin permanencia. Renueva cuando quieras. Pago seguro con Stripe.</p>
+    <div class="plans-grid">
+
+      <div class="plan-card">
+        <div class="plan-duration">3 meses</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.2rem;"><span class="plan-offer-tag">Oferta</span></div><div class="plan-price-old">€25</div>
+        <div class="plan-price"><sup>€</sup>20</div>
+        <div class="plan-price-note">pago único · €6,67/mes</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li><strong>+10.000 canales</strong> en HD</li>
+          <li>Series y películas VOD</li>
+          <li>Deporte en directo</li>
+          <li>Compatible con todos los dispositivos</li>
+          <li>Soporte 24/7</li>
+        </ul>
+        <a href="https://buy.stripe.com/test_3cI4gAgdo6qJgbI20i73G02" target="_blank" class="btn-plan btn-plan-outline">Contratar ahora</a>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-duration">6 meses</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.2rem;"><span class="plan-offer-tag">Oferta</span></div><div class="plan-price-old">€33</div>
+        <div class="plan-price"><sup>€</sup>28</div>
+        <div class="plan-price-note">pago único · €4,67/mes</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li><strong>+10.000 canales</strong> en HD y 4K</li>
+          <li>Series y películas VOD</li>
+          <li>Deporte en directo</li>
+          <li>Compatible con todos los dispositivos</li>
+          <li>Soporte 24/7 prioritario</li>
+        </ul>
+        <a href="https://buy.stripe.com/test_7sY28sbX8bL39Nk0We73G01" target="_blank" class="btn-plan btn-plan-outline">Contratar ahora</a>
+      </div>
+
+      <div class="plan-card featured">
+        <div class="plan-badge">⭐ Más popular</div>
+        <div class="plan-duration">12 meses</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.2rem;"><span class="plan-offer-tag">Oferta</span></div><div class="plan-price-old">€48</div>
+        <div class="plan-price"><sup>€</sup>43</div>
+        <div class="plan-price-note">pago único · €3,58/mes</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li><strong>+10.000 canales</strong> en HD y 4K</li>
+          <li>Series y películas VOD</li>
+          <li>Deporte en directo</li>
+          <li>Compatible con todos los dispositivos</li>
+          <li>Soporte 24/7 VIP</li>
+        </ul>
+        <a href="https://buy.stripe.com/test_aFa4gAbX8dTb8Jg9sK73G00" target="_blank" class="btn-plan btn-plan-solid">Contratar ahora</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CÓMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="section-tag">Proceso simple</div>
+  <div class="section-title">EN 3 PASOS TIENES EX TV ACTIVO</div>
+  <p class="section-sub">Sin complicaciones. Sin esperas largas. Todo online.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <h3>Elige tu plan y paga</h3>
+        <p>Selecciona la duración que más te convenga y completa el pago de forma segura con tu tarjeta a través de Stripe. El proceso tarda menos de 2 minutos.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <h3>Recibe tus credenciales</h3>
+        <p>En menos de 24h recibirás por email tu usuario, contraseña y la URL del servidor. Todo lo que necesitas para conectarte desde cualquier dispositivo.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <h3>Empieza a disfrutar</h3>
+        <p>Introduce tus datos en la app de tu Smart TV, móvil o tablet y empieza a ver más de 10.000 canales en alta definición desde el primer momento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="section-tag">Preguntas frecuentes</div>
+  <div class="section-title">TIENES DUDAS, NOSOTROS RESPUESTAS</div>
+  <div class="faq">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Funciona en mi Smart TV?</div>
+      <div class="faq-a"><p>Sí. EX TV es compatible con Smart TV (Samsung, LG, Philips), Android TV, Fire TV Stick, Apple TV, móviles Android e iOS, ordenadores Windows y Mac, y cualquier dispositivo con conexión a internet.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Cuánto tarda en activarse?</div>
+      <div class="faq-a"><p>En menos de 24h desde que confirmamos tu pago recibirás tus credenciales de acceso por email.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Puedo usarlo en varios dispositivos a la vez?</div>
+      <div class="faq-a"><p>EX TV permite el uso en un dispositivo a la vez. Puedes instalar la app en todos tus dispositivos, pero la reproducción es individual.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Qué pasa cuando se acaba mi suscripción?</div>
+      <div class="faq-a"><p>Te avisaremos con antelación para que puedas renovar sin interrupciones. No hay renovación automática, tú decides cuándo y si quieres continuar.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Es seguro el pago?</div>
+      <div class="faq-a"><p>Totalmente. Utilizamos Stripe, la pasarela de pago más fiable del mundo, con cifrado de extremo a extremo. En ningún momento almacenamos los datos de tu tarjeta.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">EX TV</div>
+  <p>© 2025 EX TV. Todos los derechos reservados.</p>
+  <p style="font-size:0.75rem;">Pago seguro con <strong style="color:#635bff;">Stripe</strong></p>
+</footer>
+
+<script>
+  function toggleFaq(el) {
+    el.parentElement.classList.toggle('open');
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
